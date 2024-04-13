@@ -31,7 +31,7 @@ substitutions:
   api_password: !secret api_key # add in your esphome secrets file. - manual change in code required to activate  
  
   # ## static ip config ##
-  ip: "192.168.0.188"
+  ip: "192.168.0.180"
   gw: "192.168.0.1"
   subnet: "255.255.255.0"
   dns: "192.168.0.1"
