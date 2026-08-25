@@ -201,11 +201,11 @@ variables:
     {% if tag_input_var | trim != '' %}
       {{ tag_input_var }}
     {% else %}
-      confirmable_notification_v2
+      confirmable_notification_v2_{{ context.id }}
     {% endif %}
 
-  confirm_action_id: CONFIRM_ACTION_V2
-  dismiss_action_id: DISMISS_ACTION_V2
+  confirm_action_id: "{{ 'CONFIRM_ACTION_V2_' ~ context.id }}"
+  dismiss_action_id: "{{ 'DISMISS_ACTION_V2_' ~ context.id }}"
 
 sequence:
   - action: "{{ notify_action_var }}"
