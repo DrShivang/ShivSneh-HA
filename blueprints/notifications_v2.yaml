@@ -197,17 +197,17 @@ variables:
   visibility_var: !input visibility
   tag_input_var: !input tag
 
-  tag_var: >-
-    {% if tag_input_var | trim != '' %}
-      {{ tag_input_var }}
-    {% else %}
-      confirmable_notification_v2_{{ context.id }}
-    {% endif %}
-
-  confirm_action_id: "{{ 'CONFIRM_ACTION_V2_' ~ context.id }}"
-  dismiss_action_id: "{{ 'DISMISS_ACTION_V2_' ~ context.id }}"
-
 sequence:
+  - variables:
+      tag_var: >-
+        {% if tag_input_var | trim != '' %}
+          {{ tag_input_var }}
+        {% else %}
+          confirmable_notification_v2_{{ context.id }}
+        {% endif %}
+      confirm_action_id: "{{ 'CONFIRM_ACTION_V2_' ~ context.id }}"
+      dismiss_action_id: "{{ 'DISMISS_ACTION_V2_' ~ context.id }}"
+
   - action: "{{ notify_action_var }}"
     data:
       title: "{{ title_var }}"

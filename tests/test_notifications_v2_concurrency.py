@@ -11,10 +11,22 @@ class NotificationV2ConcurrencyTest(unittest.TestCase):
     def setUpClass(cls):
         cls.source = BLUEPRINT.read_text(encoding="utf-8")
 
-    def test_default_identifiers_are_scoped_to_script_context(self):
-        self.assertIn("confirmable_notification_v2_{{ context.id }}", self.source)
-        self.assertIn("confirm_action_id: \"{{ 'CONFIRM_ACTION_V2_' ~ context.id }}\"", self.source)
-        self.assertIn("dismiss_action_id: \"{{ 'DISMISS_ACTION_V2_' ~ context.id }}\"", self.source)
+    def test_runtime_identifiers_are_created_inside_the_sequence(self):
+        sequence_variables = """sequence:
+  - variables:
+      tag_var: >-
+        {% if tag_input_var | trim != '' %}
+          {{ tag_input_var }}
+        {% else %}
+          confirmable_notification_v2_{{ context.id }}
+        {% endif %}
+      confirm_action_id: \"{{ 'CONFIRM_ACTION_V2_' ~ context.id }}\"
+      dismiss_action_id: \"{{ 'DISMISS_ACTION_V2_' ~ context.id }}\"
+"""
+        self.assertIn(sequence_variables, self.source)
+
+        top_level_variables = self.source.split("sequence:", 1)[0]
+        self.assertNotIn("context.id", top_level_variables)
 
         static_defaults = re.findall(
             r"^\s+(confirmable_notification_v2|CONFIRM_ACTION_V2|DISMISS_ACTION_V2)\s*$",
